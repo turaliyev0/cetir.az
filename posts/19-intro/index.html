@@ -1,0 +1,85 @@
+<!doctype html>
+<html
+  lang="az"
+  data-composition-variables='[{"id":"tagline","type":"string","label":"Tagline","default":"Bakıda orijinal dizaynlı çətirlər"},{"id":"handle","type":"string","label":"Handle","default":"@cetir.az"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121a2e;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="intro"
+        data-composition-id="intro"
+        data-composition-src="compositions/intro.html"
+        data-start="0"
+        data-duration="6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio
+        id="rain"
+        class="clip"
+        src="assets/rain.mp3"
+        data-start="0"
+        data-duration="6"
+        data-track-index="1"
+        data-volume="0.55"
+        data-fade-in="0.4"
+        data-fade-out="1.2"
+      ></audio>
+      <audio
+        id="sfx-open"
+        class="clip"
+        src="assets/umbrella.mp3"
+        data-start="0.98"
+        data-duration="0.68"
+        data-track-index="2"
+        data-volume="1.2"
+      ></audio>
+      <audio
+        id="sfx-sparkle"
+        class="clip"
+        src="assets/sparkle.mp3"
+        data-start="2.1"
+        data-duration="1.48"
+        data-track-index="2"
+        data-volume="0.7"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

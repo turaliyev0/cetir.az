@@ -1,0 +1,46 @@
+# Whitelist: yalniz avtomatlasdirma kodu gedir. Qalan her sey (media, .env, profil, metnler) kenarda qalir.
+*
+!*/
+
+!/.gitignore
+!/README.md
+!/.mcp.example.json
+
+!/instagram-mcp/*.py
+!/instagram-mcp/README.md
+!/instagram-mcp/pyproject.toml
+!/instagram-mcp/uv.lock
+!/instagram-mcp/.env.example
+!/instagram-mcp/.gitignore
+!/tiktok-mcp/*.py
+!/tiktok-mcp/tests/*.py
+!/tiktok-mcp/README.md
+!/tiktok-mcp/pyproject.toml
+!/tiktok-mcp/uv.lock
+!/tiktok-mcp/.env.example
+!/tiktok-mcp/.gitignore
+
+!/posts/**/*.py
+!/posts/**/build.sh
+!/posts/*/design.html
+!/posts/*/clean.html
+!/posts/*/sub.html
+!/posts/*/slide.html
+!/posts/*/index.html
+!/posts/*/compositions/*.html
+!/posts/*/templates/*.html
+!/posts/*/hyperframes.json
+!/posts/*/package.json
+
+!/yagish_video/*.py
+!/yagish_video/hf/*.py
+
+# yuxaridaki icazelerden asili olmayaraq
+.env
+.venv/
+.hyperframes/
+node_modules/
+__pycache__/
+
+# build.py terefinden yaradilir
+posts/20-explainer/compositions/

@@ -1,0 +1,335 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+      background: radial-gradient(ellipse 85% 60% at 50% 38%, #2a3a63 0%, #1a2645 45%, #111829 100%);
+    }
+    #intro-rain-mask {
+      position: absolute;
+      inset: 0;
+      -webkit-mask-image: radial-gradient(ellipse 340px 210px at 540px 810px, transparent 60%, #000 100%);
+      mask-image: radial-gradient(ellipse 340px 210px at 540px 810px, transparent 60%, #000 100%);
+    }
+    #intro-rain {
+      position: absolute;
+      left: -220px;
+      top: -260px;
+      width: 1520px;
+      height: 2440px;
+      transform: rotate(9deg);
+    }
+    .drop {
+      position: absolute;
+      top: 0;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to bottom, rgba(159, 180, 224, 0), #9fb4e0);
+    }
+    #intro-glow {
+      position: absolute;
+      left: 40px;
+      top: 70px;
+      width: 1000px;
+      height: 900px;
+      background: radial-gradient(closest-side, rgba(240, 168, 60, 0.2), rgba(232, 184, 74, 0));
+      opacity: 0;
+    }
+    #intro-umbrella {
+      position: absolute;
+      left: 160px;
+      top: 280px;
+      width: 760px;
+      height: 738px;
+    }
+    #intro-umbrella svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #intro-word {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1070px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 156px;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: #f6efe2;
+      white-space: nowrap;
+    }
+    #intro-word .l {
+      display: inline-block;
+      opacity: 0;
+    }
+    #intro-word .gold {
+      color: #e8b84a;
+    }
+    #intro-divider {
+      position: absolute;
+      left: 340px;
+      top: 1268px;
+      width: 400px;
+      height: 32px;
+    }
+    #intro-divider .bar {
+      position: absolute;
+      top: 14px;
+      width: 160px;
+      height: 4px;
+      border-radius: 2px;
+      background: #e8b84a;
+      transform-origin: 100% 50%;
+    }
+    #intro-bar-l {
+      left: 0;
+    }
+    #intro-bar-r {
+      right: 0;
+    }
+    #intro-diamond {
+      position: absolute;
+      left: 186px;
+      top: 2px;
+      width: 28px;
+      height: 28px;
+    }
+    #intro-diamond i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #e8b84a;
+      transform: rotate(45deg) scale(0.72);
+    }
+    #intro-tagline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1332px;
+      text-align: center;
+      font-weight: 500;
+      font-size: 44px;
+      color: #f6efe2;
+      opacity: 0;
+    }
+    #intro-handle {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1416px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 38px;
+      letter-spacing: 6px;
+      color: #e8b84a;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="intro-rain-mask">
+    <div id="intro-rain">
+      <div class="drop" style="left:1029px;height:116px;opacity:0.24" data-speed="1623" data-phase="2095"></div>
+      <div class="drop" style="left:528px;height:117px;opacity:0.23" data-speed="1796" data-phase="2394"></div>
+      <div class="drop" style="left:397px;height:83px;opacity:0.49" data-speed="1921" data-phase="1340"></div>
+      <div class="drop" style="left:1268px;height:91px;opacity:0.36" data-speed="1818" data-phase="93"></div>
+      <div class="drop" style="left:306px;height:59px;opacity:0.35" data-speed="1707" data-phase="466"></div>
+      <div class="drop" style="left:591px;height:59px;opacity:0.19" data-speed="1600" data-phase="1697"></div>
+      <div class="drop" style="left:880px;height:104px;opacity:0.32" data-speed="2273" data-phase="1622"></div>
+      <div class="drop" style="left:1504px;height:114px;opacity:0.49" data-speed="1662" data-phase="2609"></div>
+      <div class="drop" style="left:354px;height:119px;opacity:0.44" data-speed="2090" data-phase="441"></div>
+      <div class="drop" style="left:593px;height:67px;opacity:0.34" data-speed="1637" data-phase="2565"></div>
+      <div class="drop" style="left:832px;height:108px;opacity:0.47" data-speed="1507" data-phase="1861"></div>
+      <div class="drop" style="left:903px;height:116px;opacity:0.34" data-speed="1991" data-phase="2048"></div>
+      <div class="drop" style="left:651px;height:119px;opacity:0.26" data-speed="1687" data-phase="11"></div>
+      <div class="drop" style="left:39px;height:98px;opacity:0.4" data-speed="1962" data-phase="465"></div>
+      <div class="drop" style="left:992px;height:66px;opacity:0.32" data-speed="1987" data-phase="1162"></div>
+      <div class="drop" style="left:446px;height:71px;opacity:0.28" data-speed="1972" data-phase="1796"></div>
+      <div class="drop" style="left:1030px;height:55px;opacity:0.28" data-speed="1579" data-phase="856"></div>
+      <div class="drop" style="left:1467px;height:103px;opacity:0.2" data-speed="1603" data-phase="1896"></div>
+      <div class="drop" style="left:769px;height:52px;opacity:0.39" data-speed="1679" data-phase="1789"></div>
+      <div class="drop" style="left:115px;height:66px;opacity:0.27" data-speed="1675" data-phase="1761"></div>
+      <div class="drop" style="left:710px;height:64px;opacity:0.33" data-speed="1707" data-phase="2540"></div>
+      <div class="drop" style="left:1517px;height:58px;opacity:0.48" data-speed="1939" data-phase="2656"></div>
+      <div class="drop" style="left:233px;height:99px;opacity:0.27" data-speed="2135" data-phase="2672"></div>
+      <div class="drop" style="left:968px;height:55px;opacity:0.37" data-speed="2083" data-phase="2235"></div>
+      <div class="drop" style="left:1457px;height:76px;opacity:0.28" data-speed="1770" data-phase="2085"></div>
+      <div class="drop" style="left:37px;height:85px;opacity:0.2" data-speed="2169" data-phase="862"></div>
+      <div class="drop" style="left:447px;height:109px;opacity:0.22" data-speed="2269" data-phase="2059"></div>
+      <div class="drop" style="left:492px;height:115px;opacity:0.46" data-speed="1767" data-phase="2302"></div>
+      <div class="drop" style="left:1102px;height:89px;opacity:0.27" data-speed="2156" data-phase="2165"></div>
+      <div class="drop" style="left:767px;height:104px;opacity:0.46" data-speed="1989" data-phase="255"></div>
+      <div class="drop" style="left:340px;height:55px;opacity:0.34" data-speed="1969" data-phase="474"></div>
+      <div class="drop" style="left:1320px;height:83px;opacity:0.4" data-speed="2234" data-phase="1912"></div>
+      <div class="drop" style="left:1043px;height:92px;opacity:0.32" data-speed="1878" data-phase="766"></div>
+      <div class="drop" style="left:1279px;height:62px;opacity:0.35" data-speed="2151" data-phase="2700"></div>
+      <div class="drop" style="left:628px;height:55px;opacity:0.28" data-speed="1870" data-phase="383"></div>
+      <div class="drop" style="left:558px;height:96px;opacity:0.26" data-speed="1546" data-phase="1211"></div>
+      <div class="drop" style="left:134px;height:78px;opacity:0.49" data-speed="1901" data-phase="130"></div>
+      <div class="drop" style="left:252px;height:120px;opacity:0.34" data-speed="1609" data-phase="2443"></div>
+      <div class="drop" style="left:1328px;height:105px;opacity:0.38" data-speed="1547" data-phase="573"></div>
+      <div class="drop" style="left:373px;height:119px;opacity:0.24" data-speed="1534" data-phase="1135"></div>
+      <div class="drop" style="left:380px;height:65px;opacity:0.22" data-speed="2103" data-phase="1819"></div>
+      <div class="drop" style="left:1056px;height:89px;opacity:0.37" data-speed="2060" data-phase="1661"></div>
+      <div class="drop" style="left:538px;height:63px;opacity:0.26" data-speed="2193" data-phase="987"></div>
+      <div class="drop" style="left:527px;height:78px;opacity:0.46" data-speed="2068" data-phase="1832"></div>
+      <div class="drop" style="left:91px;height:106px;opacity:0.38" data-speed="1626" data-phase="779"></div>
+      <div class="drop" style="left:750px;height:99px;opacity:0.34" data-speed="2033" data-phase="1150"></div>
+      <div class="drop" style="left:1437px;height:107px;opacity:0.32" data-speed="1550" data-phase="2152"></div>
+      <div class="drop" style="left:876px;height:89px;opacity:0.21" data-speed="2070" data-phase="998"></div>
+      <div class="drop" style="left:608px;height:67px;opacity:0.25" data-speed="2204" data-phase="2187"></div>
+      <div class="drop" style="left:695px;height:111px;opacity:0.42" data-speed="1588" data-phase="1143"></div>
+      <div class="drop" style="left:667px;height:58px;opacity:0.42" data-speed="2091" data-phase="8"></div>
+      <div class="drop" style="left:1279px;height:60px;opacity:0.34" data-speed="1777" data-phase="1017"></div>
+      <div class="drop" style="left:1127px;height:100px;opacity:0.32" data-speed="1769" data-phase="1903"></div>
+      <div class="drop" style="left:33px;height:62px;opacity:0.44" data-speed="1676" data-phase="1749"></div>
+    </div>
+    </div>
+
+    <div id="intro-glow"></div>
+
+    <div id="intro-umbrella">
+      <svg viewBox="200 120 680 660" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="intro-can" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c8283a" />
+            <stop offset="1" stop-color="#8e1424" />
+          </linearGradient>
+          <path
+            id="intro-buta"
+            d="M0,-34 C26,-34 40,-8 36,14 C31,37 8,46 -10,41 C-32,35 -36,10 -22,-3 C-12,-12 2,-10 6,-22 C8,-28 5,-32 0,-34 Z"
+          />
+          <path
+            id="intro-canopy"
+            d="M240,470 A300,300 0 0 1 840,470 Q802,440 765,470 Q727,440 690,470 Q652,440 615,470 Q577,440 540,470 Q502,440 465,470 Q427,440 390,470 Q352,440 315,470 Q277,440 240,470 Z"
+          />
+          <clipPath id="intro-clip"><use href="#intro-canopy" /></clipPath>
+        </defs>
+        <path
+          d="M540,470 L540,690 Q540,732 578,732 Q612,732 612,698"
+          fill="none"
+          stroke="#e8b84a"
+          stroke-width="12"
+          stroke-linecap="round"
+        />
+        <line x1="540" y1="172" x2="540" y2="138" stroke="#e8b84a" stroke-width="10" stroke-linecap="round" />
+        <g id="intro-canopy-g">
+          <use href="#intro-canopy" fill="url(#intro-can)" />
+          <g clip-path="url(#intro-clip)">
+            <g fill="#e8b84a">
+              <g class="buta-pop" data-order="0"><use href="#intro-buta" transform="translate(540,300) scale(1.25)" /></g>
+              <g class="buta-pop" data-order="1"><use href="#intro-buta" transform="translate(420,330) rotate(-25) scale(1.05)" /></g>
+              <g class="buta-pop" data-order="1"><use href="#intro-buta" transform="translate(660,330) rotate(25) scale(1.05) scale(-1,1)" /></g>
+              <g class="buta-pop" data-order="2"><use href="#intro-buta" transform="translate(480,215) rotate(-10) scale(.7)" /></g>
+              <g class="buta-pop" data-order="2"><use href="#intro-buta" transform="translate(600,215) rotate(10) scale(.7) scale(-1,1)" /></g>
+              <g class="buta-pop" data-order="3"><use href="#intro-buta" transform="translate(320,400) rotate(-45) scale(.85)" /></g>
+              <g class="buta-pop" data-order="3"><use href="#intro-buta" transform="translate(760,400) rotate(45) scale(.85) scale(-1,1)" /></g>
+            </g>
+            <g id="intro-dots" fill="#8e1424">
+              <circle cx="540" cy="305" r="9" />
+              <circle cx="420" cy="334" r="7" />
+              <circle cx="660" cy="334" r="7" />
+            </g>
+            <g stroke="#6e0f1b" stroke-width="3" opacity=".55" fill="none">
+              <path d="M540,170 Q470,300 465,470" />
+              <path d="M540,170 Q610,300 615,470" />
+              <path d="M540,170 Q400,280 390,470" />
+              <path d="M540,170 Q680,280 690,470" />
+              <path d="M540,170 Q330,280 315,470" />
+              <path d="M540,170 Q750,280 765,470" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="intro-word"><span class="l">ç</span><span class="l">ə</span><span class="l">t</span><span class="l">i</span><span class="l">r</span><span class="l gold">.</span><span class="l gold">a</span><span class="l gold">z</span></div>
+
+    <div id="intro-divider">
+      <div id="intro-bar-l" class="bar"></div>
+      <div id="intro-bar-r" class="bar"></div>
+      <div id="intro-diamond"><i></i></div>
+    </div>
+
+    <div id="intro-tagline" data-var-text="tagline">Bakıda orijinal dizaynlı çətirlər</div>
+    <div id="intro-handle" data-var-text="handle">@cetir.az</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+    if (vars.tagline) document.getElementById("intro-tagline").textContent = vars.tagline;
+    if (vars.handle) document.getElementById("intro-handle").textContent = vars.handle;
+
+    // Rain: every drop's position is a pure function of timeline time.
+    const drops = Array.from(document.querySelectorAll("#intro-rain .drop")).map((el) => ({
+      el,
+      speed: +el.dataset.speed,
+      phase: +el.dataset.phase,
+    }));
+    const RANGE = 2700;
+    const clock = { t: 0 };
+    const paintRain = () => {
+      for (const d of drops) {
+        const y = ((clock.t * d.speed + d.phase) % RANGE) - 200;
+        d.el.style.transform = `translate3d(0, ${y}px, 0)`;
+      }
+    };
+    paintRain();
+    tl.to(clock, { t: 6, duration: 6, ease: "none", onUpdate: paintRain }, 0);
+
+    // 1. Closed umbrella drops in from above.
+    tl.fromTo(
+      "#intro-umbrella",
+      { y: -1350, rotation: -16 },
+      { y: 0, rotation: 0, duration: 0.95, ease: "expo.out" },
+      0.05,
+    );
+
+    // 2. It snaps open.
+    tl.fromTo(
+      "#intro-canopy-g",
+      { scaleX: 0.13, scaleY: 1.1, svgOrigin: "540 170" },
+      { scaleX: 1, scaleY: 1, svgOrigin: "540 170", duration: 0.6, ease: "back.out(1.7)" },
+      1.0,
+    );
+    tl.to("#intro-umbrella", { y: -26, duration: 0.18, ease: "power2.out" }, 1.0);
+    tl.to("#intro-umbrella", { y: 0, duration: 0.45, ease: "power2.inOut" }, 1.18);
+    tl.fromTo("#intro-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 1.05);
+
+    // 3. Buta motifs bloom from the centre outwards.
+    tl.set(".buta-pop", { transformOrigin: "50% 50%" }, 0);
+    document.querySelectorAll(".buta-pop").forEach((g) => {
+      tl.fromTo(
+        g,
+        { scale: 0 },
+        { scale: 1, duration: 0.42, ease: "back.out(2.2)" },
+        1.42 + +g.dataset.order * 0.09,
+      );
+    });
+    tl.fromTo("#intro-dots", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.6);
+
+    // 4. Wordmark, letter by letter.
+    tl.fromTo(
+      "#intro-word .l",
+      { opacity: 0, filter: "blur(14px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power3.out", stagger: 0.07 },
+      2.1,
+    );
+
+    // 5. Ornament divider grows from the diamond.
+    tl.fromTo("#intro-diamond", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 2.75);
+    tl.fromTo("#intro-bar-l", { scaleX: 0, transformOrigin: "100% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 2.85);
+    tl.fromTo("#intro-bar-r", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 2.85);
+
+    // 6. Tagline and handle.
+    tl.fromTo("#intro-tagline", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 3.05);
+    tl.fromTo("#intro-handle", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 3.4);
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

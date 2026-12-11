@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:1080px;height:1080px;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1080"></canvas><script>
+const i=new Image();i.onload=()=>{const c=document.getElementById('c'),x=c.getContext('2d');
+const t=document.createElement('canvas');t.width=i.width;t.height=i.height;const tx=t.getContext('2d');tx.drawImage(i,0,0);
+const avg=(yy,hh)=>{const d=tx.getImageData(0,yy,i.width,hh).data;let r=0,g=0,b=0,n=d.length/4;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}return `rgb(${r/n|0},${g/n|0},${b/n|0})`};
+const top=avg(0,6),bot=avg(i.height-6,6);
+const W=1080,h=Math.round(i.height*W/i.width),y=Math.round((1080-h)/2);
+x.fillStyle=top;x.fillRect(0,0,W,y+2);x.fillStyle=bot;x.fillRect(0,y+h-2,W,1080);
+x.drawImage(i,0,y,W,h);
+const f=70;let g=x.createLinearGradient(0,y,0,y+f);g.addColorStop(0,top);g.addColorStop(1,'rgba(0,0,0,0)');
+// use colored transparent stops
+const tr=c=>c.replace('rgb','rgba').replace(')',',0)');
+g=x.createLinearGradient(0,y,0,y+f);g.addColorStop(0,top);g.addColorStop(1,tr(top));x.fillStyle=g;x.fillRect(0,y,W,f);
+g=x.createLinearGradient(0,y+h-f,0,y+h);g.addColorStop(0,tr(bot));g.addColorStop(1,bot);x.fillStyle=g;x.fillRect(0,y+h-f,W,f);};
+i.src='img2-nar.png';</script></body></html>

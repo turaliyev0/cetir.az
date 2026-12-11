@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Montserrat", sans-serif;
+    }
+    #ec-ground {
+      position: absolute;
+      inset: 0;
+      background: #a3202c;
+    }
+    #ec-weave {
+      position: absolute;
+      inset: 0;
+    }
+    #ec-weave svg {
+      width: 1080px;
+      height: 1920px;
+    }
+    #ec-light {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 18% 8%, rgba(255, 228, 180, 0.16), rgba(255, 228, 180, 0) 70%),
+        radial-gradient(ellipse 75% 60% at 50% 52%, rgba(0, 0, 0, 0) 55%, rgba(25, 12, 6, 0.36) 100%);
+    }
+    #ec-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("assets/grain.png");
+      background-size: 360px 360px;
+      opacity: 0.07;
+      mix-blend-mode: overlay;
+    }
+    #ec-buta {
+      position: absolute;
+      left: 440px;
+      top: 560px;
+      width: 200px;
+      height: 210px;
+    }
+    #ec-buta svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    #ec-mark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 830px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: #f6efe2;
+      white-space: nowrap;
+      text-shadow: 0 8px 0 rgba(58, 26, 20, 0.55);
+    }
+    #ec-mark .l {
+      display: inline-block;
+    }
+    #ec-mark .gold {
+      color: #e3a33a;
+    }
+    #ec-line1,
+    #ec-line2 {
+      position: absolute;
+      left: 190px;
+      right: 190px;
+      text-align: center;
+      font-weight: 700;
+    }
+    #ec-line1 {
+      top: 1010px;
+      font-size: 34px;
+      color: #f6efe2;
+    }
+    #ec-line2 {
+      top: 1078px;
+      font-size: 40px;
+      font-weight: 800;
+      color: #e3a33a;
+      letter-spacing: 1px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-ground"></div>
+    <div id="ec-weave">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <pattern id="ec-knot" width="1" height="1" patternUnits="userSpaceOnUse">
+            <path
+              d="M0,0H1V1H0Z M.04,.5 A.23,.46 0 1,0 .5,.5 A.23,.46 0 1,0 .04,.5Z M.5,.5 A.23,.46 0 1,0 .96,.5 A.23,.46 0 1,0 .5,.5Z"
+              fill="#000"
+              fill-rule="evenodd"
+              opacity=".3"
+            />
+            <ellipse cx=".27" cy=".34" rx=".1" ry=".22" fill="#fff" opacity=".15" />
+            <ellipse cx=".73" cy=".34" rx=".1" ry=".22" fill="#fff" opacity=".15" />
+          </pattern>
+        </defs>
+        <g transform="scale(20)" shape-rendering="crispEdges">
+          <!--FIELD-->
+          <!--BORDER-->
+          <rect width="54" height="96" fill="url(#ec-knot)" shape-rendering="auto" />
+        </g>
+      </svg>
+    </div>
+
+    <div id="ec-light"></div>
+    <div id="ec-grain"></div>
+    <div id="ec-buta">
+      <svg viewBox="-40 -38 84 88">
+        <path d="__BUTA_D__" fill="#e3a33a" stroke="#3a1a14" stroke-width="2.4" stroke-linejoin="round" />
+        <circle cy="4" r="7" fill="#6e1420" />
+      </svg>
+    </div>
+
+    <div id="ec-mark"><span class="l">ç</span><span class="l">ə</span><span class="l">t</span><span class="l">i</span><span class="l">r</span><span class="l gold">.</span><span class="l gold">a</span><span class="l gold">z</span></div>
+    <div id="ec-line1" data-var-text="tagline">Küləyə davamlı · orijinal dizayn</div>
+    <div id="ec-line2" data-var-text="cta">Tezliklə Bakıda</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-ground", { opacity: 0 }, { opacity: 1, duration: 0.13, ease: "none" }, 0);
+    // woven from the bottom row up, one knot row per step
+    tl.fromTo(
+      "#ec-weave",
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.0, ease: "steps(48)" },
+      0.1,
+    );
+    tl.fromTo("#ec-buta", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 0.75);
+    tl.fromTo(
+      "#ec-mark .l",
+      { opacity: 0, filter: "blur(10px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.25, stagger: 0.07, ease: "power3.out" },
+      1.05,
+    );
+    tl.fromTo("#ec-line1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 1.75);
+    tl.fromTo("#ec-line2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 2.1);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

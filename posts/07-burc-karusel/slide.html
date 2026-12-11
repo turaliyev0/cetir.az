@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#111}
+.f{position:relative;width:1080px;height:1350px;overflow:hidden;color:#f6efe2;font-family:Baskerville,serif}
+.f>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top{position:absolute;top:120px;left:0;right:0;text-align:center}
+.n{font-size:112px;letter-spacing:3px;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.d{margin-top:22px;font-size:34px;letter-spacing:8px;color:#e8c977;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:300}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px}
+.orn i{display:block;width:110px;height:2px;background:#e8c977;opacity:.8}.orn b{width:14px;height:14px;background:#e8c977;transform:rotate(45deg)}
+.foot{position:absolute;bottom:56px;left:0;right:0;text-align:center;font:300 28px 'Helvetica Neue',Arial,sans-serif;letter-spacing:7px;color:#e8c977}
+.pg{position:absolute;bottom:58px;right:60px;font:300 24px 'Helvetica Neue',Arial,sans-serif;color:#f6efe2;opacity:.6}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.55)}
+.grid div{overflow:hidden}
+.veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,16,32,.82) 0%,rgba(12,16,32,.55) 55%,rgba(12,16,32,.35) 100%)}
+.cov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cov .k{font:300 30px 'Helvetica Neue',Arial,sans-serif;letter-spacing:10px;color:#e8c977}
+.cov .t{font-size:104px;line-height:1.08;margin:28px 0 10px;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.cov .s{font:300 34px 'Helvetica Neue',Arial,sans-serif;letter-spacing:2px;opacity:.9;margin-top:24px}
+.story{width:1080px;height:1920px}
+</style></head><body><div id="r"></div><script>
+const Z=[["01-qoc","Qoç","21.03 — 19.04"],["02-bugha","Buğa","20.04 — 20.05"],["03-ekizler","Əkizlər","21.05 — 20.06"],["04-xerceng","Xərçəng","21.06 — 22.07"],["05-shir","Şir","23.07 — 22.08"],["06-qiz","Qız","23.08 — 22.09"],["07-terezi","Tərəzi","23.09 — 22.10"],["08-eqreb","Əqrəb","23.10 — 21.11"],["09-oxatan","Oxatan","22.11 — 21.12"],["10-oglaq","Oğlaq","22.12 — 19.01"],["11-dolca","Dolça","20.01 — 18.02"],["12-baliqlar","Balıqlar","19.02 — 20.03"]];
+const src=f=>`../05-burcler/raw/${f}.png`;
+const q=new URLSearchParams(location.search),m=q.get('m'),i=+q.get('i');
+const orn='<div class="orn"><i></i><b></b><i></i></div>';
+const grid=list=>`<div class="grid">${list.map(z=>`<div><img src="${src(z[0])}"></div>`).join('')}</div><div class="veil"></div>`;
+let h='';
+if(m==='sign'){const z=Z[i];h=`<div class="f"><img class="bg" src="${src(z[0])}"><div class="top"><div class="n">${z[1]}</div><div class="d">${z[2]}</div>${orn}</div><div class="foot">@CETIR.AZ</div></div>`}
+if(m==='cover'){const part=i,list=part===1?Z.slice(0,6):Z.slice(6);h=`<div class="f">${grid(Z)}<div class="cov"><div class="k">ÇƏTİR.AZ · BÜRC KOLLEKSİYASI</div><div class="t">Sənin bürcün<br>hansı çətirdir?</div>${orn}<div class="s">${part===1?'Qoç — Qız':'Tərəzi — Balıqlar'} &nbsp;·&nbsp; Hissə ${part}/2 &nbsp;→</div></div></div>`}
+if(m==='story'){document.body.style.height='1920px';h=`<div class="f story" style="height:1920px">${grid(Z)}<div class="cov"><div class="k">YENİ KOLLEKSİYA</div><div class="t" style="font-size:118px">12 bürc,<br>12 çətir</div>${orn}<div class="s">Sənin bürcün hansıdır?<br>Profildə bax ☂️</div></div><div class="foot" style="bottom:120px">@CETIR.AZ</div></div>`}
+document.getElementById('r').innerHTML=h;
+</script></body></html>

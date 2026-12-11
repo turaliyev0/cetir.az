@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "whatsapp-business-tools": {
+      "type": "http",
+      "url": "https://mcp.facebook.com/whatsapp_business_tools"
+    },
+    "meta-ads": {
+      "type": "http",
+      "url": "https://mcp.facebook.com/ads"
+    },
+    "instagram": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "instagram-mcp", "python", "server.py"]
+    },
+    "tiktok": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "tiktok-mcp",
+        "python",
+        "server.py"
+      ]
+    }
+  }
+}
